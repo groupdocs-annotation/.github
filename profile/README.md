@@ -9,16 +9,16 @@
 [![Product Page](https://img.shields.io/badge/Product%20Page-2865E0?style=for-the-badge&logo=appveyor&logoColor=white)](https://products.groupdocs.com/annotation/)
 [![Docs](https://img.shields.io/badge/Docs-2865E0?style=for-the-badge&logo=Hugo&logoColor=white)](https://docs.groupdocs.com/annotation/)
 [![Demos](https://img.shields.io/badge/Demos-2865E0?style=for-the-badge&logo=appveyor&logoColor=white)](https://products.groupdocs.app/annotation/family)
-[![API](https://img.shields.io/badge/API-2865E0?style=for-the-badge&logo=html5&logoColor=white)](https://apireference.groupdocs.com/annotation/)
+[![API](https://img.shields.io/badge/API-2865E0?style=for-the-badge&logo=html5&logoColor=white)](https://reference.groupdocs.com/annotation/)
 [![Blog](https://img.shields.io/badge/Blog-2865E0?style=for-the-badge&logo=WordPress&logoColor=white)](https://blog.groupdocs.com/category/annotation/)
 [![Search](https://img.shields.io/badge/Search-2865E0?style=for-the-badge&logo=searchengin&logoColor=white)](https://search.groupdocs.com/)
 [![Support](https://img.shields.io/badge/Support-2865E0?style=for-the-badge&logo=Discourse&logoColor=white)](https://forum.groupdocs.com/c/annotation)
 [![Temp License](https://img.shields.io/badge/Temp%20License-2865E0?style=for-the-badge&logo=rocket&logoColor=white)](https://purchase.groupdocs.com/temporary-license)
 
 ## Latest Annotation News & Updates
-- Published [GroupDocs.Annotation 25.12](https://www.nuget.org/packages/GroupDocs.Annotation/) release with importants fixes and (improvements)[https://releases.groupdocs.com/annotation/net/release-notes/2025/groupdocs-annotation-for-net-25-11-release-notes/].
-- Refreshed samples.
-- Check release notes for performance and rendering improvements across .NET and Java ports.
+- Released [GroupDocs.Annotation 26.6](https://www.nuget.org/packages/GroupDocs.Annotation/) for .NET, Java, and Python via .NET — see the [release notes](https://releases.groupdocs.com/annotation/net/release-notes/) for the latest fixes and improvements.
+- New [Python via .NET](https://pypi.org/project/groupdocs-annotation-net/) port: annotate PDF, Office, image, and CAD files from Python with no Microsoft Office or Adobe Acrobat required.
+- Refreshed code examples and documentation across all three platforms.
 
 ## Supported Platforms & Repository Groups
 
@@ -36,15 +36,15 @@ using (var annotator = new Annotator("input.pdf"))
     var area = new AreaAnnotation
     {
         Box = new Rectangle(100, 100, 140, 120),
-        BackgroundColor = 65535,
-        PageNumber = 1
+        BackgroundColor = 65535,   // colors are ARGB integers
+        PageNumber = 0             // PageNumber is 0-based
     };
 
     var ellipse = new EllipseAnnotation
     {
         Box = new Rectangle(200, 140, 120, 120),
-        BackgroundColor = 123456,
-        PageNumber = 3
+        BackgroundColor = 16711680,
+        PageNumber = 2
     };
 
     annotator.Add(new List<AnnotationBase> { area, ellipse });
@@ -60,7 +60,7 @@ Native Java library for adding, rendering, and exporting annotations across PDF,
 // Quick Java example: add a highlight and save
 try (Annotator annotator = new Annotator("contract.pdf")) {
     HighlightAnnotation highlight = new HighlightAnnotation();
-    highlight.setPageNumber(1);
+    highlight.setPageNumber(0);  // page numbers are 0-based
     highlight.setPoints(Arrays.asList(
         new Point(80, 120), new Point(220, 120),
         new Point(220, 150), new Point(80, 150)
@@ -68,6 +68,27 @@ try (Annotator annotator = new Annotator("contract.pdf")) {
     annotator.add(highlight);
     annotator.save("contract-annotated.pdf");
 }
+```
+
+### Python Document Annotation (Python via .NET)
+Python wrapper over the .NET engine — add, get, remove, import/export annotations and threaded comments across PDF, Office, images, and CAD, with no MS Office installation required.
+- Repository & examples: https://github.com/groupdocs-annotation/GroupDocs.Annotation-for-Python-via-.NET
+- PyPI: https://pypi.org/project/groupdocs-annotation-net/
+
+```python
+# Add an area annotation to a PDF and save the result
+from groupdocs.annotation import Annotator
+from groupdocs.annotation.models import Rectangle
+from groupdocs.annotation.models.annotation_models import AreaAnnotation
+from groupdocs.pydrawing import Color
+
+with Annotator("input.pdf") as annotator:
+    area = AreaAnnotation()
+    area.box = Rectangle(100, 100, 140, 120)
+    area.background_color = Color.yellow.to_argb()  # colors are ARGB integers
+    area.page_number = 0                             # page_number is 0-based
+    annotator.add(area)
+    annotator.save("result.pdf")
 ```
 
 ## Business Use-Cases
@@ -80,9 +101,9 @@ try (Annotator annotator = new Annotator("contract.pdf")) {
 ## API Key Features & Benefits
 - 40+ formats: PDF, DOCX/DOC, XLSX/XLS, PPTX/PPT, VSDX/VSD, DWG/DXF, TIFF/JPG/PNG/BMP, HTML, MSG/EML, ODT/ODS/ODP, RTF, TXT, CSV, and more.
 - Annotation objects: area, point, polyline, distance, ellipse, arrow, text field; highlight, underline, strikeout, replacement, link; diagonal/horizontal watermarks.
-- Import/export: load existing annotations, export to original format, or serialize to XML/JSON.
-- Rendering: view documents as images, generate thumbnails, and render specific pages or regions.
-- Cache: built-in local cache plus custom providers (Amazon S3, Dropbox, etc.).
+- Import/export: load existing annotations, export to the original format, or serialize annotations to XML.
+- Rendering: view documents as images, generate previews/thumbnails, and render specific pages or regions.
+- Loading & cache: load documents from local disk, stream, URL, Amazon S3, Azure Blob, or FTP, with a built-in local cache and pluggable custom cache providers.
 - Security & control: password-protected files, page-range processing, remove or update annotations programmatically.
 
 ## Supported Formats
@@ -95,7 +116,8 @@ try (Annotator annotator = new Annotator("contract.pdf")) {
 
 ## Getting Started
 - .NET: `Install-Package GroupDocs.Annotation` or `dotnet add package GroupDocs.Annotation`
-- Java: Add `groupdocs-annotation` from Maven Central.
+- Java: Add the `groupdocs-annotation` dependency from the [GroupDocs Repository](https://releases.groupdocs.com/java/repo/).
+- Python (via .NET): `pip install groupdocs-annotation-net`
 - Run sample projects in the repositories above to annotate PDFs, Office docs, images, or CAD files.
 
 ## Technical Support & Resources
