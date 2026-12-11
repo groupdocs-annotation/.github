@@ -91,6 +91,22 @@ with Annotator("input.pdf") as annotator:
     annotator.save("result.pdf")
 ```
 
+### MCP Server for AI Agents (Claude, Cursor, Copilot)
+Let AI agents add, list and remove annotations on PDF, Word, Excel, PowerPoint and image documents through the GroupDocs engine — **locally over MCP**; no uploads, no cloud, works in evaluation mode out of the box and with your existing license.
+* **[GroupDocs.Annotation.Mcp](https://github.com/groupdocs-annotation/GroupDocs.Annotation.Mcp)**: The MCP server (MIT) — one-click IDE install buttons, Docker image, NuGet tool.
+* **[GroupDocs.Mcp.Installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer)**: Cross-platform installer — wizard, per-client registration (Claude Desktop, Claude Code, VS Code, VS 2022, Cursor, Windsurf, Cline, Codex), and post-install verification.
+* **[GroupDocs.Annotation.Mcp.Tests](https://github.com/groupdocs-annotation/GroupDocs.Annotation.Mcp.Tests)**: Integration suite that verifies every published release on Linux/macOS/Windows.
+
+```bash
+# Install and run in one command (.NET 10), then just ask your agent:
+dnx GroupDocs.Annotation.Mcp --yes
+```
+
+> "Highlight the indemnity clause on page 2 of contract.pdf and comment 'Needs legal review'."
+> "List every annotation in design-review.docx and group them by author."
+
+🌐 [Product page](https://products.groupdocs.com/annotation/mcp/) · 📘 [MCP documentation](https://docs.groupdocs.com/annotation/mcp/) · 📦 [NuGet](https://www.nuget.org/packages/GroupDocs.Annotation.Mcp) · 🐳 [Docker](https://github.com/orgs/groupdocs-annotation/packages/container/package/annotation-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-annotation/groupdocs-annotation-mcp) · [All GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/)
+
 ## Business Use-Cases
 - Review and approval workflows with highlights, stamps, and threaded comments.
 - Legal and compliance redaction of sensitive text and regions before sharing.
